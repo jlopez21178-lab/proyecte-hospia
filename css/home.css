@@ -11,7 +11,7 @@
 
 @font-face {
   font-family: raleway;
-  src: url("/fonts/Raleway.ttf");
+  src: url("../asset/fonts/Raleway.ttf");
 }
 
 * {

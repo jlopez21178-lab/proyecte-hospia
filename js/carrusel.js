@@ -17,8 +17,8 @@ const spainCarrusel = document.getElementById("carrusel-spain");
 initCarrusel();
 
 async function initCarrusel() {
-  const placesJson = await Promise.all([loadJson("/places.json")]);
-  const spainJson = await Promise.all([loadJson("/spain.json")]);
+  const placesJson = await Promise.all([loadJson("asset/json/places.json")]);
+  const spainJson = await Promise.all([loadJson("asset/json/spain.json")]);
 
   // devuelve un array con un array con los objetos, por lo que solo cojemos la posicion 0 que es el que contiene los lugares
   placesJson[0].forEach((place) => {

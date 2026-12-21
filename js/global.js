@@ -1,10 +1,10 @@
-function classToggle(item, ...className) {
-  className.forEach((cl) => item.classList.toggle(cl));
-}
-
 const menuIcon = document.getElementById("menu-icon");
 const menuList = document.getElementById("menu-list");
 const nav = document.querySelector("header nav");
+
+function classToggle(item, ...className) {
+  className.forEach((cl) => item.classList.toggle(cl));
+}
 
 window.addEventListener("load", () => {
   if (window.innerWidth < 720) {
@@ -20,10 +20,11 @@ menuIcon.addEventListener("click", () => {
 
 window.addEventListener("resize", () => {
   if (window.innerWidth > 720) {
-    menuIcon.classList = "ph-list ph";
+    menuIcon.classList.add("ph-list ph");
     menuList.classList.remove("hidden");
     menuList.classList.remove("container");
   } else {
+    menuIcon.classList.remove("ph-list");
     menuList.classList.add("hidden");
     menuList.classList.add("container");
   }

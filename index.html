@@ -6,9 +6,10 @@
     <title>Hospia</title>
     <link
       rel="shortcut icon"
-      href="./img/logo/hospia-small-dark.png"
+      href="/hospia/asset/img/logo/hospia-small-dark.png"
       type="image/x-icon"
     />
+    <link rel="stylesheet" href="./css/output.css" />
     <link rel="stylesheet" href="./css/home.css" />
     <link
       rel="stylesheet"
@@ -26,22 +27,26 @@
       href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
     />
   </head>
-  <body>
-    <header>
+  <body class="bg-dark *:text-light">
+    <header class="header">
       <a id="logo" href="./index.html">
         <picture>
           <source
             media="(min-width: 720px)"
-            srcset="./img/logo/hospia-big-dark.png"
+            srcset="./asset/img/logo/hospia-big-dark.png"
           />
-          <img src="./img/logo/hospia-small-dark.png" alt="" />
+          <img
+            class="w-15"
+            src="./asset/img/logo/hospia-small-dark.png"
+            alt=""
+          />
         </picture>
       </a>
       <nav>
-        <i id="menu-icon" class="ph ph-list"></i>
-        <div id="menu-list-container">
-          <div id="menu-list">
-            <ul>
+        <i id="menu-icon" class="ph ph-list menu-icon"></i>
+        <div id="menu-list-container" class="fixed r-0 t-[85px] hidden">
+          <div id="menu-list" class="menu-list w-40 text-3xl b">
+            <ul class="divide-1 divide-light">
               <li>Home</li>
               <li>About us</li>
             </ul>
@@ -59,7 +64,11 @@
         <h3>Reserva ya</h3>
       </div>
       <section id="form-container">
-        <form action="" id="form-search" class="container">
+        <form
+          action="./pages/room_info.html"
+          id="form-search"
+          class="container"
+        >
           <label>
             <p>Lugar</p>
             <input type="text" name="place" id="place" />
@@ -101,7 +110,7 @@
             </div>
             <cite>"La mejor pagina del mundo"</cite>
             <div>
-              <img src="/img/pfp.jpg" alt="" />
+              <img src="/asset/img/pfp.jpg" alt="" />
               <div>
                 <p>Nombre</p>
                 <h5 class="estancia">Estancia en Menorca</h5>
@@ -118,7 +127,7 @@
             </div>
             <cite>"La mejor pagina del mundo"</cite>
             <div>
-              <img src="/img/pfp.jpg" alt="" />
+              <img src="/asset/img/pfp.jpg" alt="" />
               <div>
                 <p>Nombre</p>
                 <h5 class="estancia">Estancia en Menorca</h5>
@@ -135,7 +144,7 @@
             </div>
             <cite>"La mejor pagina del mundo"</cite>
             <div>
-              <img src="/img/pfp.jpg" alt="" />
+              <img src="/asset/img/pfp.jpg" alt="" />
               <div>
                 <p>Nombre</p>
                 <h5 class="estancia">Estancia en Menorca</h5>
@@ -194,8 +203,8 @@
     </main>
     <footer>
       <nav>
-        <a href="./index.html"
-          ><img src="./img/logo/hospia-small-dark.png" alt=""
+        <a href="/index.html"
+          ><img src="/asset/img/logo/hospia-small-dark.png" alt=""
         /></a>
         <div id="social-media">
           <a href="https://www.x.com"> <i class="ph ph-x-logo"></i></a>

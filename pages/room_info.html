@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hospia</title>
+    <link rel="stylesheet" href="../css/output.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/thin/style.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
+    />
+  </head>
+  <body class="bg-dark *:text-light">
+    <header class="header z-20">
+      <a id="logo" href="../index.html">
+        <picture>
+          <source
+            media="(min-width: 720px)"
+            srcset="../asset/img/logo/hospia-big-dark.png"
+          />
+          <img
+            class="w-15 lg:w-30"
+            src="../asset/img/logo/hospia-small-dark.png"
+            alt=""
+          />
+        </picture>
+      </a>
+      <nav>
+        <i
+          id="menu-icon"
+          class="ph ph-list text-purple text-3xl menu-icon lg:hidden"
+        ></i>
+        <div id="menu-list-container" class="fixed lg:static right-5 w-100%">
+          <div id="menu-list" class="hidden lg:desktop-menu">
+            <ul
+              class="flex flex-col w-full lg:flex-row divide-berry divide-solid divide-y mb-5 lg:mb-0 lg:list-desktop"
+            >
+              <li class="inline"><a href="../">Home</a></li>
+              <li class="inline"><a href="">About us</a></li>
+            </ul>
+            <div
+              id="account-button-container"
+              class="lg:flex-row lg:flex w-full *:w-full"
+            >
+              <button id="log-in">Log in</button>
+              <button id="sign-up">Sign up</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="p-5 flex flex-col gap-10 items-center">
+      <section
+        class="w-fit border-2 border-wisteria rounded-xl flex flex-col lg:desktop-view"
+      >
+        <div class="relative">
+          <img class="room-image" src="/asset/img/houses/house-1.jpg" alt="" />
+          <p class="tag">Oferta</p>
+        </div>
+        <article class="p-5">
+          <div>
+            <h1 class="text-3xl">Nombre casa</h1>
+            <p class="font-[quicksand] text-wisteria">Localidad</p>
+          </div>
+          <div>
+            <h2 class="text-3xl text-berry">200€</h2>
+            <p class="text-xl"><span class="cost">50€</span> / noche</p>
+          </div>
+          <div>
+            <details class="">
+              <summary class="text-wisteria mt-5">Porque reservar aqui</summary>
+              <p class="ml-8">Es muy bonito</p>
+            </details>
+            <button class="fill-btn mt-3 group">
+              <span
+                class="absolute inset-0 origin-left scale-x-0 bg-berry transition-transform duration-300 ease-out group-hover:scale-x-100"
+              ></span>
+              <span class="relative z-10"> Reservar </span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section class="w-full">
+        <h2>Ultimas Reseñas</h2>
+        <section
+          id="review-container"
+          class="flex flex-col lg:flex-row gap-5 mt-4 [&>article]:review-container"
+        >
+          <article class="review-container">
+            <div class="stars">
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+            </div>
+            <cite>"La mejor pagina del mundo"</cite>
+            <section class="review-info">
+              <img src="/asset/img/pfp.jpg" alt="" />
+              <div>
+                <p>Nombre</p>
+                <h5 class="estancia">Estancia en Menorca</h5>
+              </div>
+            </section>
+          </article>
+          <article class="review-container">
+            <div class="stars">
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+            </div>
+            <cite>"La mejor pagina del mundo"</cite>
+            <section class="review-info">
+              <img src="/asset/img/pfp.jpg" alt="" />
+              <div>
+                <p>Nombre</p>
+                <h5 class="estancia">Estancia en Menorca</h5>
+              </div>
+            </section>
+          </article>
+          <article class="review-container">
+            <div class="stars">
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+              <i class="ph-fill ph-star-four"></i>
+            </div>
+            <cite>"La mejor pagina del mundo"</cite>
+            <section class="review-info">
+              <img src="/asset/img/pfp.jpg" alt="" />
+              <div>
+                <p>Nombre</p>
+                <h5 class="estancia">Estancia en Menorca</h5>
+              </div>
+            </section>
+          </article>
+        </section>
+      </section>
+
+      <section id="near-houses w-full">
+        <h2>Casas cercanas</h2>
+        <article class="p-5">
+          <section
+            class="w-full lg:max-w-[20vw] rounded-xl bg-berry-10 near-house-hover"
+          >
+            <img
+              class="rounded-t-xl"
+              src="../asset/img/houses/house-2.avif"
+              alt=""
+            />
+            <div class="px-5 py-3">
+              <p class="text-lg">Casa...</p>
+              <p><span class="cost">20€</span>/ noche</p>
+            </div>
+          </section>
+        </article>
+      </section>
+    </main>
+    <footer
+      class="bottom-0 bg-berry-100 text-center flex items-center flex-col"
+    >
+      <section
+        class="flex justify-between w-full items-center *:text-3xl px-5 py-3"
+      >
+        <a href="../index.html"
+          ><img
+            class="w-15"
+            src="../asset/img/logo/hospia-small-dark.png"
+            alt=""
+        /></a>
+        <div
+          id="social-media"
+          class="*:flex *:items-center flex *:text-wisteria"
+        >
+          <a href="https://www.x.com"> <i class="ph ph-x-logo"></i></a>
+          <a href="https://www.instagram.com"
+            ><i class="ph ph-instagram-logo"></i>
+          </a>
+          <a href="https://www.linkdin.com"
+            ><i class="ph ph-linkedin-logo"></i>
+          </a>
+        </div>
+      </section>
+      <section class="flex flex-col lg:flex-row">
+        <nav>
+          <p class="text-lg">General</p>
+          <u class="text-left list-none *:text-sm">
+            <li>
+              <a href="">Terms & conditions</a>
+            </li>
+            <li>
+              <a href="">Cookies</a>
+            </li>
+          </u>
+        </nav>
+      </section>
+      <p class="text-sm mt-5">&copy; 2027 2ºDAW DIW. All rights reserved</p>
+    </footer>
+
+    <script src="../js/global.js"></script>
+  </body>
+</html>

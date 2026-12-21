@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark: #080f0f;
+  --color-light: #f8f4f9;
+  --color-wisteria: #bea7e4;
+  --color-wisteria-10: #bea7ef5f;
+  --color-purple: #9771d6;
+  --color-berry: #a13d63;
+  --color-berry-10: #a13d635f;
+  --color-berry-100: #a13d632f;
+
+  --text-quicksand: quicksand;
+}
+
+@font-face {
+  font-family: raleway;
+  src: url("../asset/fonts/Raleway.ttf");
+}
+
+@font-face {
+  font-family: quicksand;
+  src: url("../asset/fonts/Quicksand.ttf");
+}
+
+* {
+  box-sizing: border-box;
+  font-family: raleway;
+}
+
+@layer components {
+  .header {
+    @apply sticky top-0 p-[10px_20px] flex justify-between items-center bg-dark border-b border-purple;
+  }
+
+  .menu-icon {
+    @apply text-3xl relative z-10 text-purple;
+  }
+
+  .menu-list {
+    @apply list-none right-0 absolute flex flex-col gap-16 rounded-lg;
+  }
+
+  .room-image {
+    @apply w-max lg:max-w-[60vw] h-max object-center rounded-t-xl lg:rounded-t-none lg:rounded-l-xl;
+  }
+
+  .tag {
+    @apply absolute top-2 right-3 bg-green-500/60 px-3 py-2 rounded-3xl;
+  }
+
+  #menu-list {
+    @apply flex-col gap-20 bg-dark p-4 border border-purple text-3xl rounded-lg;
+  }
+
+  #account-button-container {
+    @apply flex flex-col gap-3 w-full;
+  }
+
+  #log-in {
+    @apply btn btn-hover ring-1 ring-berry;
+  }
+
+  #sign-up {
+    @apply btn btn-hover bg-berry;
+  }
+
+  .fill-btn {
+    @apply btn relative cursor-pointer border border-berry overflow-hidden transition-colors;
+  }
+
+  main > section > h2 {
+    @apply text-3xl;
+  }
+
+  .cost {
+    @apply text-purple;
+  }
+
+  .review-container {
+    @apply bg-wisteria-10 p-5 rounded-xl border border-wisteria flex flex-col gap-1;
+  }
+
+  .review-info {
+    @apply flex items-center gap-2 [&>*>h5]:text-purple [&>img]:review-img;
+  }
+
+  .stars {
+    @apply text-purple;
+  }
+
+  .near-house-hover {
+    @apply cursor-pointer hover:scale-110;
+  }
+}
+
+@utility desktop-view {
+  @apply flex-row;
+}
+
+@utility desktop-menu {
+  @apply flex  flex-row static items-center border-none bg-transparent p-0 *:inline;
+}
+
+@utility list-desktop {
+  @apply divide-none;
+}
+
+@utility review-img {
+  @apply w-20 h-20 rounded-full object-cover;
+}
+
+@utility btn {
+  @apply px-2 py-1 rounded-2xl;
+}
+
+@utility btn-hover {
+  @apply hover:opacity-80 cursor-pointer;
+}
