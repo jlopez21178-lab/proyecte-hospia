@@ -1,7 +1,9 @@
 // Header, footer y reseñas compartidos por todas las páginas
 
+const body = document.body;
+
 //// Header
-const root = document.body.dataset.root; // inicio del url -> "./" o "../"
+const root = body.dataset.root; // inicio del url -> "./" o "../"
 const logo = `<a href="${root}index.html"><picture>
                 <source media="(min-width: 768px)" srcset="${root}asset/img/logo/hospia-big-dark.png">
                 <img src="${root}asset/img/logo/hospia-small-dark.png" alt="Hospia" class="size-14 md:size-20">
@@ -11,8 +13,11 @@ const link = "py-3 hover:text-wisteria";
 const button =
   "rounded-full border border-purple px-6 py-2 cursor-pointer hover:opacity-80";
 
-document.querySelector("header").innerHTML = `
-  <div class="flex items-center justify-between px-5 py-3 md:justify-center md:gap-8">
+const header = document.createElement("header");
+header.className =
+  "sticky top-0 z-20 border-b border-purple/50 bg-dark text-light flex items-center justify-between px-5 py-3 md:justify-center md:gap-8";
+
+header.innerHTML = `
     ${logo}
     <button id="menu-button" class="text-4xl text-purple md:hidden"><i class="ph-light ph-list"></i></button>
     <nav id="menu" class="absolute top-full right-3 hidden w-60 flex-col rounded-2xl border border-purple bg-dark p-5 md:static md:contents">
@@ -26,7 +31,9 @@ document.querySelector("header").innerHTML = `
         <button class="${button} bg-purple text-dark">Sign up</button>
       </div>
     </nav>
-  </div>`;
+  `;
+
+body.before(header);
 
 //// Footer
 const social = ["x", "instagram", "youtube", "linkedin"]
@@ -58,7 +65,6 @@ document.getElementById("reviews").innerHTML = ["Menorca", "Granada", "Sevilla"]
     </div></article>`,
   )
   .join("");
-
 
 //// Menu
 const menu = document.getElementById("menu");

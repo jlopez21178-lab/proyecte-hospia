@@ -11,5 +11,11 @@
   --breakpoint-lg: 1025px;
 }
 
-@font-face { font-family: Raleway; src: url("../asset/fonts/Raleway.ttf"); }
-@font-face { font-family: Quicksand; src: url("../asset/fonts/Quicksand.ttf"); }
+@font-face {
+  font-family: Raleway;
+  src: url("../asset/fonts/Raleway.ttf");
+}
+@font-face {
+  font-family: Quicksand;
+  src: url("../asset/fonts/Quicksand.ttf");
+}
