@@ -1,170 +1,127 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hospia</title>
-    <link
-      rel="shortcut icon"
-      href="/hospia/asset/img/logo/hospia-small-dark.png"
-      type="image/x-icon"
-    />
-    <link rel="stylesheet" href="./css/output.css" />
-    <link rel="stylesheet" href="./css/home.css" />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
-    />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/thin/style.css"
-    />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
-    />
-  </head>
-  <body class="bg-dark *:text-light">
-    <header class="header">
-      <a id="logo" href="./index.html">
-        <picture>
-          <source
-            media="(min-width: 720px)"
-            srcset="./asset/img/logo/hospia-big-dark.png"
-          />
-          <img
-            class="w-15"
-            src="./asset/img/logo/hospia-small-dark.png"
-            alt=""
-          />
-        </picture>
-      </a>
-      <nav>
-        <i id="menu-icon" class="ph ph-list menu-icon"></i>
-        <div id="menu-list-container" class="fixed r-0 t-[85px] hidden">
-          <div id="menu-list" class="menu-list w-40 text-3xl b">
-            <ul class="divide-1 divide-light">
-              <li>Home</li>
-              <li>About us</li>
-            </ul>
-            <div id="account-button-container">
-              <button id="log-in">Log in</button>
-              <button id="sign-up">Sign up</button>
-            </div>
-          </div>
-        </div>
-      </nav>
-    </header>
-    <main>
-      <div id="hero">
-        <h1>Hospia</h1>
-        <h3>Reserva ya</h3>
-      </div>
-      <section id="form-container">
-        <form
-          action="./pages/room_info.html"
-          id="form-search"
-          class="container"
-        >
-          <label>
-            <p>Lugar</p>
-            <input type="text" name="place" id="place" />
-          </label>
-          <label>
-            <p>Fecha de entrada:</p>
-            <input type="date" name="date_in" id="date-in" />
-          </label>
-          <label>
-            <p>Fecha de salida:</p>
-            <input type="date" name="date_out" id="date-out" />
-          </label>
-          <label>
-            <p>Adultos:</p>
-            <input type="number" name="adult_number" id="adult-number" />
-          </label>
-          <label>
-            <p>Niños:</p>
-            <input type="number" name="kid_number" id="kid-number" />
-          </label>
+<html lang="es">
 
-          <input type="submit" value="Buscar alojamientos" />
-        </form>
-      </section>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospia</title>
+  <link rel="icon" href="asset/img/logo/hospia-small-dark.png">
+  <link rel="stylesheet" href="css/output.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/light/style.css">
+</head>
 
-      <section id="review-container">
-        <div class="section-title">
-          <h3>Reseñas</h3>
-          <h5>Reseñas más recientes</h5>
-        </div>
-        <div></div>
-      </section>
+<body class="bg-dark text-light scheme-dark" root="./">
+  <header></header>
+  <main>
+    <section
+      class="relative overflow-hidden bg-linear-to-b from-purple/25 to-transparent px-5 pt-16 pb-10 text-center md:pt-24">
+      <div class="ring-deco -top-40 size-112"></div>
+      <div class="ring-deco -top-36 size-104"></div>
+      <h1 class="relative text-6xl font-light tracking-wide md:text-8xl">Hospia</h1>
+      <p class="subtitle relative mt-2 text-xl">Reserva ya</p>
+    </section>
 
-      <section id="places-container">
-        <div>
-          <div class="section-title">
-            <h3>Destinos de moda</h3>
-            <h5>Descubre el mundo</h5>
-          </div>
-          <article id="carrusel-places"></article>
-        </div>
-      </section>
-      
-      <section id="spain-container">
-        <div class="section-title">
-          <h3>Conoce España</h3>
-          <h5>Descubre lugares en España</h5>
-        </div>
+    <section class="px-5 md:px-10">
+      <form action="pages/room_info.html" class="card mx-auto grid max-w-6xl gap-4 p-5 md:grid-cols-4 md:items-end">
 
-        <div class="highlighted-place">
-          <img
-            src="https://www.spain-sothebysrealty.com/_next/image?url=https%3A%2F%2Fspainsir.azureedge.net%2Fimages%2FIMG_22031_07608166-fd71-4629-992f-f86b8f852d2d.jpg&w=3840&q=75"
-            alt=""
-          />
-          <div>
-            <p class="tag">Lugar destacado</p>
+        <label class="field ">Lugar
+          <input class="input" type="text" name="place" id="place" placeholder="Ubicación">
+        </label>
+
+        <label class="field ">Fecha de entrada
+          <input class="input" type="date" name="date_in" id="date-in">
+        </label>
+
+        <label class="field ">Fecha de salida
+          <input class="input" type="date" name="date_out" id="date-out">
+        </label>
+
+        <label class="field md:row-start-2">Adultos
+          <input class="input" type="number" name="adult_number" id="adult-number" min="1" value="2">
+        </label>
+
+        <label class="field md:row-start-2">Niños
+          <input class="input" type="number" name="kid_number" id="kid-number" min="0" value="0">
+        </label>
+        <button type="submit" class="btn btn-fill md:col-start-4 md:row-start-1">Buscar alojamientos</button>
+      </form>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Reseñas</h2>
+      <p class="subtitle mb-4">Los alojamientos mejor valorados</p>
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="card flex flex-col gap-3 p-5">
+          <blockquote class="text-lg">“La mejor página del mundo”</blockquote>
+          <div class="flex items-center gap-3">
+            <img class="size-14 rounded-full object-cover" src="asset/img/pfp.jpg" alt="">
             <div>
-              <h2>Ciutadella</h2>
-              <h3>Menorca, Islas Baleares</h3>
-            </div>
-            <div class="interes">
-              <h3>QUÉ HAY DE INTERÉS</h3>
-              <p>
-                Puerto antiguo, casco histórico y calas de aguas claras a pocos
-                minutos.
-              </p>
-            </div>
-            <div class="historico">
-              <h3>DATOS HISTORICOS</h3>
-              <p>Capital histórica de Menorca hasta 1722.</p>
+              <p class="font-semibold">Nombre</p>
+              <div class="flex gap-1 text-purple" role="img" aria-label="5 de 5"><i class="ph-light ph-star-four"></i><i
+                  class="ph-light ph-star-four"></i><i class="ph-light ph-star-four"></i><i
+                  class="ph-light ph-star-four"></i><i class="ph-light ph-star-four"></i></div>
             </div>
           </div>
-        </div>
+        </article>
+        <article class="card flex flex-col gap-3 p-5">
+          <blockquote class="text-lg">“La mejor página del mundo”</blockquote>
+          <div class="flex items-center gap-3">
+            <img class="size-14 rounded-full object-cover" src="asset/img/pfp.jpg" alt="">
+            <div>
+              <p class="font-semibold">Nombre</p>
+              <div class="flex gap-1 text-purple" role="img" aria-label="5 de 5"><i class="ph-light ph-star-four"></i><i
+                  class="ph-light ph-star-four"></i><i class="ph-light ph-star-four"></i><i
+                  class="ph-light ph-star-four"></i><i class="ph-light ph-star-four"></i></div>
+            </div>
+          </div>
+        </article>
+        <article class="card flex flex-col gap-3 p-5">
+          <blockquote class="text-lg">“La mejor página del mundo”</blockquote>
+          <div class="flex items-center gap-3">
+            <img class="size-14 rounded-full object-cover" src="asset/img/pfp.jpg" alt="">
+            <div>
+              <p class="font-semibold">Nombre</p>
+              <div class="flex gap-1 text-purple" role="img" aria-label="5 de 5"><i class="ph-light ph-star-four"></i><i
+                  class="ph-light ph-star-four"></i><i class="ph-light ph-star-four"></i><i
+                  class="ph-light ph-star-four"></i><i class="ph-light ph-star-four"></i></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        <div>
-          <article id="carrusel-spain"></article>
+    <section id="destinos" class="section bg-wisteria/10">
+      <h2 class="section-title mb-4">Destinos de moda</h2>
+      <div id="carrusel-places" class="carousel" tabindex="0" aria-label="Destinos de moda"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mb-4">Conoce España</h2>
+      <article id="featured-place" class="card mx-auto mb-8 hidden max-w-6xl gap-8 p-5 md:grid md:grid-cols-2">
+        <img class="aspect-4/3 w-full rounded-xl object-cover" alt="">
+        <div class="flex flex-col justify-center gap-4">
+          <div>
+            <h3 class="text-3xl" data-field="ciudad"></h3>
+            <p class="subtitle" data-field="provincia"></p>
+          </div>
+          <div>
+            <h4 class="label">Qué hay de interés</h4>
+            <p data-field="interes"></p>
+          </div>
+          <div>
+            <h4 class="label">Datos históricos</h4>
+            <p data-field="historico"></p>
+          </div>
         </div>
-      </section>
-    </main>
-    <footer>
-      <nav>
-        <a href="/index.html"
-          ><img src="/asset/img/logo/hospia-small-dark.png" alt=""
-        /></a>
-        <div id="social-media">
-          <a href="https://www.x.com"> <i class="ph ph-x-logo"></i></a>
-          <a href="https://www.instagram.com"
-            ><i class="ph ph-instagram-logo"></i>
-          </a>
-          <a href="https://www.linkdin.com"
-            ><i class="ph ph-linkedin-logo"></i>
-          </a>
-        </div>
-      </nav>
-    </footer>
-    <script src="/js/global.js"></script>
-    <script src="/js/carrusel.js"></script>
-  </body>
+      </article>
+      <div id="carrusel-spain" class="carousel" tabindex="0"></div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <script src="./js/global.js"></script>
+  <script src="./js/carrusel.js"></script>
+</body>
+
 </html>

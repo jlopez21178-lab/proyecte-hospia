@@ -1,4 +1,7 @@
 .vscode
 node_modules/
-package.json
+
 ud3_diw_activitat1.pdf
+
+package.json
+package-lock.json

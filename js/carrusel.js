@@ -14,45 +14,71 @@ async function loadJson(file) {
 const placesCarrusel = document.getElementById("carrusel-places");
 const spainCarrusel = document.getElementById("carrusel-spain");
 
+const featured = document.getElementById("featured-place");
+
 initCarrusel();
 
 async function initCarrusel() {
-  const placesJson = await Promise.all([loadJson("asset/json/places.json")]);
-  const spainJson = await Promise.all([loadJson("asset/json/spain.json")]);
+  const [places, spain] = await Promise.all([
+    loadJson("asset/json/places.json"),
+    loadJson("asset/json/spain.json"),
+  ]);
 
-  // devuelve un array con un array con los objetos, por lo que solo cojemos la posicion 0 que es el que contiene los lugares
-  placesJson[0].forEach((place) => {
-    const div = document.createElement("div");
-    div.style.background = `url(${place.img})`;
-    div.innerHTML = `<p>${place.city}</p>`;
-    placesCarrusel.append(div);
+  places?.forEach((place) => {
+    const article = document.createElement("article");
+    article.className = "relative aspect-4/3 w-4/5 shrink-0 snap-start overflow-hidden rounded-2xl md:w-96 lg:aspect-video lg:w-md";
+    article.innerHTML = `
+        <img class="size-full object-cover" src="${place.img}" alt="" draggable="false">
+        <p class="absolute inset-x-0 bottom-0 bg-linear-to-t from-dark to-transparent p-4 pt-12 text-xl">${place.city}</p>
+        `;
+    placesCarrusel.appendChild(article);
   });
 
-  spainJson[0].forEach((place) => {
-    const div = document.createElement("div");
-    div.classList = "container";
 
-    div.innerHTML = `
-        <img src=${place.img}></img>
-        <div>
-          <h2>${place.ciudad}</h2>
-          <h3>${place.provincia}</h3>
-        </div>
-        <div class="interes">
-          <h3>QUÉ HAY DE INTERÉS</h3>
-          <p>${place.interes}</p>
-        </div>
-        <div class="historico">
-          <h3>DATOS HISTORICOS</h3>
-          <p>${place.historico}</p>
-        </div>
-    `;
-    spainCarrusel.append(div);
+  spain?.forEach((place) => {
+    const article = document.createElement("article");
+    article.className = "card flex w-11/12 shrink-0 snap-start flex-col gap-3 p-4 md:w-[calc((100%-2.5rem)/3)]";
+    article.innerHTML = `
+        <img class="aspect-4/3 w-full rounded-xl object-cover lg:aspect-5/4" src="${place.img}" alt="" draggable="false">
+        <div><h3 class="text-2xl">${place.ciudad}</h3><p class="subtitle">${place.provincia}</p></div>
+        <div><h4 class="label">Qué hay de interés</h4><p class="text-sm">${place.interes.join(", ")}</p></div>
+        <div><h4 class="label">Datos históricos</h4><p class="text-sm">${place.historico}</p></div>
+      `;
+    spainCarrusel.appendChild(article);
   });
+
+
+  let actual = 0;
+  const destacar = () => {
+    const place = spain[actual];
+    featured.querySelector("img").src = place.img;
+    featured.querySelectorAll("[data-field]").forEach((el) => {
+      const valor = place[el.dataset.field];
+      el.textContent = Array.isArray(valor) ? valor.join(", ") : valor;
+    });
+    actual = (actual + 1) % spain.length;
+  };
+  destacar();
+
+  setInterval(() => {
+    if (!featured.matches(":hover")) destacar();
+  }, 7000);
+}
+
+// avanza una tarjeta cada cierto tiempo (se pausa al interactuar)
+function autoAvance(carrusel) {
+  setInterval(() => {
+    if (carrusel.matches(":hover, :focus-within") || !carrusel.firstElementChild) return;
+    const fin = carrusel.scrollLeft + carrusel.clientWidth >= carrusel.scrollWidth - 5;
+    const paso = carrusel.firstElementChild.offsetWidth + 20;
+    carrusel.scrollTo({ left: fin ? 0 : carrusel.scrollLeft + paso, behavior: "smooth" });
+  }, 4000);
 }
 
 carruselFunctions(placesCarrusel);
 carruselFunctions(spainCarrusel);
+autoAvance(placesCarrusel);
+autoAvance(spainCarrusel);
 
 function carruselFunctions(carrusel) {
   let presionado = false;
@@ -63,10 +89,15 @@ function carruselFunctions(carrusel) {
   let ultimoX = 0;
   let animacionId;
 
+  // mientras se arrastra se quita el snap para que no frene el movimiento
+  const seleccionar = (activo) => {
+    ["cursor-grabbing", "select-none", "snap-none!"].forEach((c) => carrusel.classList.toggle(c, activo));
+  };
+
   // raton clica en el carrusel
   carrusel.addEventListener("mousedown", (e) => {
     presionado = true;
-    carrusel.classList.add("seleccionado");
+    seleccionar(true);
 
     // guardar la posicion inicial del click respecto al contenedor
     inicioX = e.pageX - carrusel.offsetLeft;
@@ -82,14 +113,14 @@ function carruselFunctions(carrusel) {
   const soltarRaton = () => {
     if (!presionado) return;
     presionado = false;
-    carrusel.classList.remove("seleccionado");
+    carrusel.classList.remove("cursor-grabbing", "select-none");
     aplicarInercia();
   };
 
   // funcion de desaceleracion
   function aplicarInercia() {
     // si la velocidad es casi 0 se detiene la animacion
-    if (Math.abs(velocidad) < 0.5) return;
+    if (Math.abs(velocidad) < 0.5) return seleccionar(false);
 
     // movemos el scroll segun la velocidad
     carrusel.scrollLeft -= velocidad;
