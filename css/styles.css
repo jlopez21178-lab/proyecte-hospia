@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* Colores y temas */
 @theme {
   --color-dark: #080f0f;
   --color-light: #f8f4f9;
@@ -11,6 +12,7 @@
   --breakpoint-lg: 1025px;
 }
 
+/* Fuentes */
 @font-face {
   font-family: "Raleway";
   src: url("../asset/fonts/Raleway.ttf");
@@ -22,6 +24,8 @@
 }
 
 @layer components {
+
+  /* Encabezado del sitio */
   .site-header {
     @apply sticky top-0 z-20 flex items-center justify-between border-b border-purple/40 bg-dark px-5 py-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4;
   }
@@ -38,6 +42,7 @@
     @apply block py-2 hover:text-purple;
   }
 
+  /* Botones */
   .btn {
     @apply cursor-pointer rounded-full border border-purple px-5 py-2 text-base font-semibold transition-colors;
   }
@@ -50,6 +55,7 @@
     @apply hover:bg-purple/20;
   }
 
+  /* Secciones y tarjetas */
   .section {
     @apply px-5 py-10 md:px-10;
   }

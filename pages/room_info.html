@@ -13,12 +13,14 @@
 <body class="bg-dark text-light scheme-dark" root="../">
   <header></header>
   <main>
+
+    <!-- Sección de información de la casa -->
     <section class="section mx-auto grid max-w-5xl gap-6 lg:grid-cols-[20rem_1fr] lg:gap-10">
       <img class="aspect-4/5 w-full rounded-2xl object-cover lg:aspect-9/16" src="../asset/img/houses/house-1.jpg"
         alt="Nombre casa">
-      <div class="flex flex-col items-start gap-3">
+      <div class="flex flex-col items-start gap-3 relative">
         <h1 class="text-4xl">Nombre casa</h1>
-        <p class="rounded-full bg-berry px-4 py-1 text-sm">Oferta</p>
+        <p class="rounded-full bg-berry px-4 py-1 text-sm absolute top-0 right-0">Oferta</p>
         <p class="text-3xl font-semibold"><span class="text-purple">50€</span> / noche</p>
         <p class="subtitle">Localidad, provincia</p>
         <button class="btn btn-fill w-full lg:order-last lg:mt-auto">Reservar</button>
@@ -29,6 +31,7 @@
       </div>
     </section>
 
+    <!-- Sección de reseñas -->
     <section class="section">
       <h2 class="section-title mb-4">Últimas reseñas</h2>
       <div class="grid gap-5 md:grid-cols-3">
@@ -77,6 +80,7 @@
       </div>
     </section>
 
+    <!-- Sección de casas similares -->
     <section class="section">
       <h2 class="section-title mb-4">Casas similares y cercanas</h2>
       <div id="carrusel-houses" class="flex flex-col gap-5 lg:flex-row lg:snap-x lg:overflow-x-auto">
@@ -104,6 +108,7 @@
       </div>
     </section>
   </main>
+
   <footer></footer>
   <script src="../js/global.js"></script>
 </body>

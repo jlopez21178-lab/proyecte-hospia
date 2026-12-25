@@ -12,8 +12,8 @@ const logo = document.createElement("a");
 logo.href = root + "index.html";
 logo.className = "md:order-2";
 logo.innerHTML = `<picture>
-                    <source media="(min-width: 768px)" srcset="asset/img/logo/hospia-big-dark.png">
-                    <img class="size-14 md:size-24" src="asset/img/logo/hospia-small-dark.png" alt="Hospia, inicio">
+                    <source media="(min-width: 768px)" srcset="${root}asset/img/logo/hospia-big-dark.png">
+                    <img class="size-14 md:size-24" src="${root}asset/img/logo/hospia-small-dark.png" alt="Hospia, inicio">
                   </picture>`;
 
 // Boton de menu
@@ -69,6 +69,7 @@ footerLinks.innerHTML = `<article>
 
 const footerSocial = document.createElement("nav");
 footerSocial.className = "flex gap-3 justify-self-end text-3xl text-wisteria";
+
 ["x", "instagram", "youtube", "linkedin"].forEach((social) => {
   footerSocial.innerHTML += `<a class="nav-link" href="https://www.${social}.com"><i class="ph-light ph-${social}-logo"></i></a>`;
 });

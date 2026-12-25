@@ -47,10 +47,11 @@ async function initCarrusel() {
     spainCarrusel.appendChild(article);
   });
 
-
+  // cambia la información del lugar destacado cada cierto tiempo (se pausa al interactuar)
   let actual = 0;
   const destacar = () => {
     const place = spain[actual];
+
     featured.querySelector("img").src = place.img;
     featured.querySelectorAll("[data-field]").forEach((el) => {
       const valor = place[el.dataset.field];
@@ -69,6 +70,8 @@ async function initCarrusel() {
 function autoAvance(carrusel) {
   setInterval(() => {
     if (carrusel.matches(":hover, :focus-within") || !carrusel.firstElementChild) return;
+
+    // si el scroll esta al final, vuelve al principio, sino avanza una tarjeta
     const fin = carrusel.scrollLeft + carrusel.clientWidth >= carrusel.scrollWidth - 5;
     const paso = carrusel.firstElementChild.offsetWidth + 20;
     carrusel.scrollTo({ left: fin ? 0 : carrusel.scrollLeft + paso, behavior: "smooth" });
